@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.env
+
+# dataset is 458 MB - too big for GitHub (100 MB limit)
+data/*.csv
+
+# MLflow tracking store (~110 MB) - recreated by running 11_model_saving_tracking.ipynb
+mlruns/
+mlflow.db

@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planetary Defence Walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400;100..125,600;100..125,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a presentation-prep report for a project coordinator, calm and exact
+   IDEA a mission briefing dossier: one flight route of seven stations, each a briefing page
+   PICTURE the route of seven steps with the data shrinking at each station; each step then gets its own figure
+   COLOUR deep space band, white pages, Earth blue for the pipeline, hazard red for PHAs and leakage
+   TYPE Archivo wide 800 for titles, Archivo for text
+   LAYOUT title + route across the top band; each step = text column beside its figure; stacks below 760px */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c0f16);
+--ink:light-dark(#14171f,#e8eaf0);
+--soft:light-dark(#545b6a,#a3aab8);
+--line:light-dark(#dfe2e8,#2a3040);
+--panel:light-dark(#f4f5f7,#151a25);
+--space:#0e1322;--space-ink:#eef1f8;
+--blue:light-dark(#2459c4,#7aa4ff);
+--hazard:light-dark(#c9361c,#ff7a5c);
+--good:light-dark(#1d7a4c,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-stretch:112%;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800}
+h3{font-size:19px;font-weight:700;margin:26px 0 8px}
+p{margin:0 0 12px}
+.top{background:var(--space);color:var(--space-ink)}
+.top .lede{font-size:18px;max-width:62ch;margin:16px 0 0;color:#c9cfdc}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:#2a3350;margin-top:28px;border:1px solid #2a3350}
+.kpi{background:var(--space);padding:14px 16px}
+.kpi b{display:block;font-size:clamp(26px,3vw,34px);font-stretch:112%;font-weight:800;line-height:1.1;white-space:nowrap}
+.kpi span{font-size:14px;color:#aab3c7}
+.kpi.h b{color:#ff8a6e}
+.route{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative}
+.route:before{content:"";position:absolute;left:4%;right:4%;top:21px;height:3px;background:linear-gradient(90deg,#4f7ff0,#ff7a5c)}
+.route li{position:relative;padding:0 6px;text-align:center}
+.route a{color:inherit;text-decoration:none;display:block}
+.route .dot{width:44px;height:44px;border-radius:50%;margin:0 auto 10px;background:#18213a;border:3px solid #6f93f2;display:grid;place-items:center;font-weight:800;font-size:17px;position:relative}
+.route li:last-child .dot{border-color:#ff7a5c}
+.route .nm{font-weight:700;font-size:15px;line-height:1.25}
+.route .st{font-size:13px;color:#aab3c7;margin-top:4px;line-height:1.35}
+.route a:hover .dot,.route a:focus-visible .dot{background:#2a3a6a}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:4px;max-width:1180px;margin:0 auto;padding:8px max(5vw,16px);white-space:nowrap;overflow-x:auto}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:6px}
+.nav a:hover,.nav a:focus-visible{background:var(--panel)}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.case{border-top:4px solid var(--blue);background:var(--panel);padding:16px 18px}
+.case.h{border-color:var(--hazard)}
+.case b{display:block;font-size:18px;font-stretch:110%}
+.case small{display:block;color:var(--soft);font-size:14px;margin:4px 0 8px}
+.step{border-top:1px solid var(--line)}
+.shead{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin-bottom:18px}
+.num{font-size:clamp(48px,6vw,72px);font-weight:800;font-stretch:120%;line-height:.9;color:var(--blue)}
+.shead .sub{color:var(--soft);font-size:15px;margin-top:6px}
+.shead code{font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3.5vw,44px);align-items:start}
+.plate{background:#fff;border:1px solid var(--line);padding:10px;margin:0 0 14px}
+.plate img{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:var(--soft);margin:-6px 0 18px;line-height:1.45}
+.concept{border-left:3px solid var(--blue);padding:2px 0 2px 14px;margin:10px 0 14px}
+.concept b{display:block}
+.found{list-style:none;padding:0;margin:8px 0 14px}
+.found li{padding:7px 0;border-bottom:1px solid var(--line)}
+.found li:last-child{border-bottom:0}
+.decide{background:var(--panel);padding:14px 16px;margin:16px 0 0}
+.decide b{color:var(--blue)}
+.qa{margin-top:22px;border:1px solid var(--line)}
+.qa h4{margin:0;padding:10px 16px;font-size:15px;background:var(--panel);border-bottom:1px solid var(--line)}
+.qa dl{margin:0;padding:6px 16px 10px}
+.qa dt{font-weight:700;margin-top:10px}
+.qa dd{margin:2px 0 0}
+.hz{color:var(--hazard);font-weight:700}
+.ok{color:var(--good);font-weight:700}
+code{font-size:.92em;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.win td{background:color-mix(in srgb,var(--blue) 10%,transparent)}
+.scroll{overflow-x:auto}
+.cols{display:flex;flex-direction:column;gap:10px}
+.grp{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:start}
+.grp>span{font-size:14px;color:var(--soft);padding-top:4px;line-height:1.3}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-style:normal;font-size:13px;padding:3px 8px;border-radius:4px;border:1px solid var(--line);white-space:nowrap}
+.chip.k{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.d{color:var(--soft);text-decoration:line-through}
+.chip.l{box-shadow:0 0 0 2px var(--hazard)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--soft);margin-top:12px}
+.ledger{border:1px solid var(--line)}
+.ledger div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:15px}
+.ledger div:last-child{border-bottom:0}
+.ledger .tot{background:var(--panel);font-weight:700}
+.ledger em{font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bars{display:flex;flex-direction:column;gap:7px;margin:8px 0 16px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:16px;background:var(--panel);position:relative}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--blue)}
+.bar.x .t i{background:var(--hazard)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.thread td:first-child{font-weight:600}
+.close{background:var(--space);color:var(--space-ink)}
+.close ol{padding-left:1.3em;margin:16px 0 0;max-width:72ch}
+.close li{margin-bottom:12px}
+.close b{color:#fff}
+.foot{color:var(--soft);font-size:14px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.cases{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+.route{grid-template-columns:minmax(0,1fr);gap:12px}
+.route:before{left:21px;right:auto;top:8px;bottom:8px;width:3px;height:auto;background:linear-gradient(180deg,#4f7ff0,#ff7a5c)}
+.route li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;text-align:left;padding:0}
+.route a{display:contents}
+.route .dot{margin:0}
+.grp{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--soft);text-align:left;font-weight:600}.bar{grid-template-columns:6em minmax(0,1fr) 3.2em}}
+@media(prefers-reduced-motion:no-preference){.route li:last-child .dot{animation:pulse 2.4s ease-in-out infinite}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,122,92,.5)}50%{box-shadow:0 0 0 10px rgba(255,122,92,0)}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<h1>Planetary Defence Analytics: how the project works, step by step</h1>
+<p class="lede">We trained honest machine-learning models on 958,524 NASA/JPL asteroids. They flag 98% of hazardous asteroids, estimate sizes within about 15%, and rediscover the known asteroid families without labels. This page explains every step in depth, so you can present it and answer questions.</p>
+<div class="kpis">
+<div class="kpi"><b>958,524</b><span>asteroids, 45 columns to start</span></div>
+<div class="kpi h"><b>98.3%</b><span>of hazardous asteroids caught (406 of 413)</span></div>
+<div class="kpi"><b>R² 0.85</b><span>size model, vs 0.53 for the textbook formula</span></div>
+<div class="kpi"><b>ARI 0.71</b><span>DBSCAN groups match the official families</span></div>
+</div>
+<ol class="route">
+<li><a href="#s1"><div class="dot">1</div><div><div class="nm">Understand</div><div class="st">958,524 × 45<br>find leakage</div></div></a></li>
+<li><a href="#s2"><div class="dot">2</div><div><div class="nm">Clean</div><div class="st">958,519 × 19<br>nothing imputed</div></div></a></li>
+<li><a href="#s3"><div class="dot">3</div><div><div class="nm">Explore</div><div class="st">patterns, bias, skew</div></div></a></li>
+<li><a href="#s4"><div class="dot">4</div><div><div class="nm">Prepare</div><div class="st">log, scale, encode<br>3 case files</div></div></a></li>
+<li><a href="#s5"><div class="dot">5</div><div><div class="nm">Select</div><div class="st">4 · 4 · 3 features</div></div></a></li>
+<li><a href="#s6"><div class="dot">6</div><div><div class="nm">Build</div><div class="st">16 model runs<br>3 winners</div></div></a></li>
+<li><a href="#s7"><div class="dot">7</div><div><div class="nm">Evaluate</div><div class="st">right metric, and why<br>stable?</div></div></a></li>
+</ol>
+</div>
+</header>
+
+<nav class="nav" aria-label="Sections"><div class="scroll">
+<a href="#goal">The goal</a><a href="#s1">1 Understand</a><a href="#s2">2 Clean</a><a href="#s3">3 Explore</a><a href="#s4">4 Prepare</a><a href="#s5">5 Select</a><a href="#s6">6 Build</a><a href="#s7">7 Evaluate</a><a href="#senior">Senior review</a><a href="#s8">8 Save &amp; track</a><a href="#s9">9 Explain</a><a href="#s10">10 App</a><a href="#thread">How it connects</a><a href="#limits">Limitations</a><a href="#close">Closing points</a><a href="#terms">Glossary</a>
+</div></nav>
+
+<main>
+<section class="band" id="goal"><div class="wrap">
+<h2>The goal: three questions about every asteroid</h2>
+<p style="max-width:70ch;margin-top:14px">An asteroid is <b>potentially hazardous (PHA)</b> when its orbit passes within 0.05 AU of Earth's orbit (about 19 times the Moon's distance) <b>and</b> it is big enough to cause regional damage (brightness <code>H</code> ≤ 22, roughly 140 m or wider). The brief asks for three compulsory machine-learning cases, each a different kind of problem:</p>
+<div class="cases">
+<div class="case h"><b>Case 1: Is it hazardous?</b><small>Classification: sort each asteroid into "PHA" or "not PHA"</small>Target <code>pha</code> (Y/N). Only 0.22% are Y, about 1 in 450.</div>
+<div class="case"><b>Case 2: How big is it?</b><small>Regression: predict a number (diameter in km)</small>Size is measured for only 14% of asteroids. The model estimates it for the rest.</div>
+<div class="case"><b>Case 3: Which families exist?</b><small>Clustering: group by orbit, with no answer given</small>Do the algorithms find the groups astronomers already know?</div>
+</div>
+</div></section>
+
+<!-- STEP 1 -->
+<section class="band step" id="s1"><div class="wrap">
+<div class="shead"><div class="num">1</div><div><h2>Understand the data before touching it</h2><div class="sub">Notebook <code>01_dataset_understanding.ipynb</code> · 55 cells</div></div></div>
+<div class="grid">
+<div>
+<h3>What we did</h3>
+<p>Loaded the file (958,524 rows, 45 columns), checked each column's type, its statistics (<code>describe</code>), how many unique values it has and how much is missing. Then we gave every column a <b>role</b>: an identifier, a clue (predictor), an answer (target), a duplicate of another column, or a column that leaks the answer.</p>
+<h3>Why it matters</h3>
+<p>Every later decision depends on knowing what each column <i>means</i>. A designer reads the brief and audits the existing screens before redesigning anything. This is the same thing.</p>
+<h3>Key concepts</h3>
+<div class="concept"><b>Identifier vs predictor vs target</b>"1 Ceres" is a name: it tells the model nothing. Orbit shape <code>e</code> is a clue (predictor). <code>pha</code> is the answer we want to predict (target).</div>
+<div class="concept"><b>Data leakage: the most important idea in the project</b>A column that already contains the answer. PHA is <i>defined</i> as <code>moid</code> ≤ 0.05 AU and <code>H</code> ≤ 22. Give the model <code>moid</code> and it reads the answer instead of learning, like a student who sees the answer key during the exam. This rule reproduces 2,047 of the 2,066 PHAs on its own.</div>
+<div class="concept"><b>Derived (duplicate) columns</b>Some columns are formulas of others: <code>q = a(1−e)</code>, <code>ad = a(1+e)</code>, <code>per_y = per ÷ 365.25</code>, <code>moid_ld = moid × 389.17</code>. Keeping both copies adds nothing new.</div>
+<h3>What we found</h3>
+<ul class="found">
+<li><span class="hz">Leaking columns:</span> <code>moid</code>, <code>q</code>, <code>class</code>, <code>neo</code>. All of them encode "comes close to Earth".</li>
+<li><span class="hz">Extreme imbalance:</span> 2,066 PHAs vs 936,537 non-PHAs (0.22%). 19,921 rows have no <code>pha</code> label, the same rows that lack <code>moid</code>.</li>
+<li><b>Sizes mostly missing:</b> <code>diameter</code> is missing for 85.8% of rows and <code>albedo</code> for 85.9%, almost always the same rows.</li>
+<li><b>Useless columns:</b> <code>equinox</code> has one value (J2000) for every row; <code>prefix</code> is 99.998% empty; <code>name</code> is 97.7% empty.</li>
+<li>11 <code>sigma_*</code> uncertainty columns plus <code>rms</code> describe measurement error, not the asteroid itself.</li>
+</ul>
+</div>
+<div>
+<figure style="margin:0">
+<div class="cols" aria-label="The 45 columns by role">
+<div class="grp"><span>Identifiers</span><div class="chips"><i class="chip k">id</i><i class="chip d">spkid</i><i class="chip k">full_name</i><i class="chip d">pdes</i><i class="chip d">name</i><i class="chip d">prefix</i></div></div>
+<div class="grp"><span>Labels / targets</span><div class="chips"><i class="chip k">pha</i><i class="chip k l">neo</i><i class="chip k l">class</i></div></div>
+<div class="grp"><span>Physical</span><div class="chips"><i class="chip k">H</i><i class="chip k">diameter</i><i class="chip k">albedo</i><i class="chip d">diameter_sigma</i></div></div>
+<div class="grp"><span>Orbit size and shape</span><div class="chips"><i class="chip k">a</i><i class="chip k">e</i><i class="chip k">i</i><i class="chip k l">q</i><i class="chip k">ad</i><i class="chip k">n</i><i class="chip k">per_y</i><i class="chip d">per</i><i class="chip k l">moid</i><i class="chip d">moid_ld</i></div></div>
+<div class="grp"><span>Orbit angles</span><div class="chips"><i class="chip k">om</i><i class="chip k">w</i><i class="chip k">ma</i><i class="chip d">tp</i><i class="chip d">tp_cal</i></div></div>
+<div class="grp"><span>Time and bookkeeping</span><div class="chips"><i class="chip d">orbit_id</i><i class="chip d">epoch</i><i class="chip d">epoch_mjd</i><i class="chip d">epoch_cal</i><i class="chip d">equinox</i></div></div>
+<div class="grp"><span>Uncertainty</span><div class="chips"><i class="chip d">sigma_e</i><i class="chip d">sigma_a</i><i class="chip d">sigma_q</i><i class="chip d">sigma_i</i><i class="chip d">sigma_om</i><i class="chip d">sigma_w</i><i class="chip d">sigma_ma</i><i class="chip d">sigma_ad</i><i class="chip d">sigma_n</i><i class="chip d">sigma_tp</i><i class="chip d">sigma_per</i><i class="chip d">rms</i></div></div>
+</div>
+<div class="legend"><span><i class="chip k">kept</i> 19 columns kept in Step 2</span><span><i class="chip d">dropped</i> 26 dropped</span><span><i class="chip k l">leak</i> leaks the PHA answer: kept in the clean file, never used to predict PHA</span></div>
+<figcaption style="margin-top:12px">All 45 columns, sorted by role. Step 1 decided the roles; Step 2 applied them.</figcaption>
+</figure>
+<div class="decide"><b>Decision carried forward:</b> leakage columns are never used to predict PHA; derived duplicates are reduced to one; targets are never filled in by guessing.</div>
+</div>
+</div>
+<div class="qa"><h4>Your coordinator may ask</h4><dl>
+<dt>"Why not use <code>moid</code>? It is the best predictor."</dt><dd>Because it is half of the PHA definition. A model using it scores about 0.99 but learns nothing. It would only re-apply NASA's own rule. For a new asteroid whose hazard status is not yet known, the precise <code>moid</code> is exactly what astronomers are still working out.</dd>
+<dt>"Isn't <code>H</code> also part of the definition?"</dt><dd>Yes, the other half (<code>H</code> ≤ 22). The brief lists it as a predictor, and brightness is known almost immediately after discovery, so we keep it. This is logged as open question 1 for the guide.</dd>
+</dl></div>
+</div></section>
+
+<!-- STEP 2 -->
+<section class="band step" id="s2"><div class="wrap">
+<div class="shead"><div class="num">2</div><div><h2>Clean: fix what is wrong, never invent answers</h2><div class="sub">Notebook <code>02_data_cleaning.ipynb</code> · 109 cells · saves <code>data/pha_clean.csv</code> (958,519 × 19)</div></div></div>
+<div class="grid">
+<div>
+<h3>What we did, following the class method</h3>
+<p>Understanding → unique values of every column → drop columns → tidy text → duplicates → unrealistic values → missing values → outliers (boxplots + IQR) → save.</p>
+<h3>Key concepts</h3>
+<div class="concept"><b>Imputation, and why we never impute the target</b>Imputation means filling a gap with a guess, such as the average. If we filled missing diameters with guesses and then trained a model to predict diameter, the model would learn our own guesses: like marking your own exam. So target rows without an answer are <b>dropped per case</b>, never filled.</div>
+<div class="concept"><b>The class rule for missing values</b>Under 5–7% missing → remove those rows. 10–25% → impute. Over 50% → drop the column. Always ask <i>why</i> it is missing first.</div>
+<div class="concept"><b>Outliers and the IQR method</b>IQR is the range of the middle 50% of values. Anything more than 1.5 × IQR beyond it is flagged as an outlier. The class method then caps those values. <b>We counted outliers but did not cap them</b>. The figure explains why.</div>
+<h3>Why each fix was made</h3>
+<ul class="found">
+<li><b>4 objects with e ≥ 1 removed</b>, including 'Oumuamua. They are not orbiting the Sun; they are passing through. Their <code>a</code> is negative, which breaks every orbit formula.</li>
+<li><b>93 angles above 360° wrapped</b> with % 360. 370° is the same direction as 10°.</li>
+<li><b>24 albedo values of exactly 1.0 set to missing.</b> A surface reflecting 100% of light is physically implausible, and the sorted values showed 1.0 as an artificial ceiling.</li>
+<li><b>1 row with missing <code>ma</code> removed.</b> It has a perfectly circular orbit (e = 0), where the angle is undefined.</li>
+<li><b>Kept on purpose:</b> 114 retrograde orbits (i > 90°), 132 very distant objects (a > 100 AU) and extreme <code>H</code> values. They are rare but real.</li>
+<li><b>Duplicates: 0.</b></li>
+</ul>
+</div>
+<div>
+<div class="ledger" aria-label="Row count ledger">
+<div><span>Raw file</span><em>958,524 rows</em></div>
+<div><span>Hyperbolic objects (e ≥ 1)</span><em class="hz">− 4</em></div>
+<div><span>Circular orbit with undefined angle</span><em class="hz">− 1</em></div>
+<div class="tot"><span>Clean file</span><em>958,519 rows · 19 columns</em></div>
+</div>
+<figcaption style="margin-top:8px">Only 5 rows were removed. Every other fix changed a value or a column, not a row.</figcaption>
+<h3>The outlier trap: what capping would destroy</h3>
+<div class="bars">
+<div class="bar x"><span>PHAs that are <code>moid</code> outliers</span><div class="t"><i style="width:100%"></i></div><em>100%</em></div>
+<div class="bar x"><span>PHAs that are <code>q</code> outliers</span><div class="t"><i style="width:99.95%"></i></div><em>99.95%</em></div>
+</div>
+<p>Every hazardous asteroid is an "outlier", because being unusually close to Earth is what makes it hazardous. Capping would erase exactly the signal we want to learn.</p>
+<p>Capping <code>diameter</code> would also shrink <b>Ceres from 939 km to about 10 km</b>, turning a real dwarf planet into a wrong number.</p>
+<div class="decide"><b>Decision carried forward (approved by you):</b> keep outliers, don't cap. Step 4 tames them with a log transform instead, which keeps the order of values intact.</div>
+</div>
+</div>
+<div class="qa"><h4>Your coordinator may ask</h4><dl>
+<dt>"86% of diameters are missing. Why not fill them with the median?"</dt><dd>Diameter is the Case 2 target. Filling it would train the model on invented answers. Instead, Case 2 uses only the 131,188 asteroids with a real measured size. Predicting the other 86% is the model's job.</dd>
+<dt>"The class method caps outliers. Why didn't you?"</dt><dd>We followed the method up to counting them (the IQR loop is in the notebook), then checked who the outliers are. 100% of PHAs are outliers, and capping would break real objects like Ceres. Here, outliers are the signal, not noise.</dd>
+</dl></div>
+</div></section>
+
+<!-- STEP 3 -->
+<section class="band step" id="s3"><div class="wrap">
+<div class="shead"><div class="num">3</div><div><h2>Explore: see the patterns before modelling them</h2><div class="sub">Notebook <code>03_eda.ipynb</code> · 58 cells · univariate, bivariate, correlation, skewness</div></div></div>
+<div class="grid">
+<div>
+<h3>What we did</h3>
+<p><b>Univariate:</b> one column at a time (histograms on normal and log scale, smooth KDE curves, counts per category). <b>Bivariate:</b> each feature against the target (boxplots by PHA, PHA share per class, <code>H</code> vs diameter). <b>Correlation heatmap:</b> every pair of numeric columns. <b>Skewness:</b> how lopsided each column is.</p>
+<h3>Key concepts</h3>
+<div class="concept"><b>Boxplot</b>The box holds the middle 50% of asteroids and the line inside is the median. Comparing the "N" box with the "Y" box shows whether a feature separates hazardous from safe asteroids.</div>
+<div class="concept"><b>Skewness</b>How lopsided a distribution is: 0 is symmetric and above 1 is very skewed. Most asteroids are small and a few are giants, giving a tall spike with a long tail. Diameter's skew is 26 and <code>a</code>'s is 859.</div>
+<div class="concept"><b>Correlation</b>How strongly two columns move together, from −1 to +1. Above 0.7 usually means "they say the same thing".</div>
+<h3>What we found</h3>
+<ul class="found">
+<li><b>Hazardous orbits are stretched:</b> median <code>e</code> 0.56 for PHAs vs 0.14 for others. A stretched orbit swings in from the belt and crosses Earth's path.</li>
+<li><b>Hazardous asteroids are brighter for their distance:</b> median <code>H</code> 20.3 vs 16.9. Most known PHAs sit just under the <code>H</code> ≤ 22 cut.</li>
+<li><b>Size follows brightness on a log scale:</b> <code>H</code> vs diameter correlation is −0.57 raw but <b>−0.83 against log10(diameter)</b>. This is the first hint that the log transform is needed.</li>
+<li><span class="hz">Measurement bias:</span> diameter is known for 14.6% of main-belt asteroids but only 3.7% of near-Earth objects. Measured asteroids are brighter (median <code>H</code> 15.2 vs 17.1).</li>
+<li><b>Families are visible:</b> Kirkwood gaps (empty bands at a ≈ 2.5 and 2.8 AU, cleared by Jupiter), the Hungaria clump (a ≈ 1.9, i ≈ 22°) and the Trojans (a ≈ 5.2 AU).</li>
+</ul>
+</div>
+<div>
+<figure style="margin:0">
+<div class="plate"><img src="img/s3_pha_box.png" alt="Boxplots of H, e and i for non-hazardous (N) and hazardous (Y) asteroids"></div>
+<figcaption>Hazardous asteroids (Y) have much higher <code>e</code> and higher <code>H</code>; tilt <code>i</code> differs less. This picture predicts Step 5's importance ranking.</figcaption>
+<div class="plate"><img src="img/s3_families.png" alt="Scatter of semi-major axis against eccentricity and inclination coloured by class"></div>
+<figcaption>Orbit size <code>a</code> against shape <code>e</code> (left) and tilt <code>i</code> (right). Families show as clumps: Hungarias (green, a ≈ 1.9), Hildas (a ≈ 4), Trojans (a ≈ 5.2). Case 3 later finds these without labels.</figcaption>
+</figure>
+</div>
+</div>
+<div class="decide"><b>Decisions carried forward:</b> log-transform the skewed columns (Step 4); expect <code>e</code> and <code>H</code> to lead Case 1; remember the size bias when judging Case 2 (Step 7 measures it); cluster on <code>a</code>, <code>e</code>, <code>i</code> in Case 3.</div>
+<div class="qa"><h4>Your coordinator may ask</h4><dl>
+<dt>"What does the bias finding change?"</dt><dd>The size model learns mostly from big main-belt asteroids, so it should be weaker on small near-Earth ones, which are the ones planetary defence cares about. Step 7 confirmed this: about 46% error under 1 km, against about 15% overall.</dd>
+<dt>"Why plot on a log scale?"</dt><dd>On a normal scale 99% of asteroids squash into one bar next to a few giants. The log scale spreads them out so the real shape is visible.</dd>
+</dl></div>
+</div></section>
+
+<!-- STEP 4 -->
+<section class="band step" id="s4"><div class="wrap">
+<div class="shead"><div class="num">4</div><div><h2>Prepare: turn clean data into model-ready data</h2><div class="sub">Notebook <code>04_preprocessing.ipynb</code> · 55 cells · saves one file per case</div></div></div>
+<div class="grid">
+<div>
+<h3>Key concepts</h3>
+<div class="concept"><b>Log transform: fixes skewness</b>Replace each value by its power of 10: 1 → 0, 10 → 1, 1,000 → 3. Giants are pulled closer and small values spread out, and the order never changes, which is why this is better than capping. Skew drops sharply: diameter <b>26 → 0.73</b>, <code>a</code> <b>859 → 6.25</b>, albedo <b>1.63 → 0.35</b>.</div>
+<div class="concept"><b>When not to log</b>For <code>e</code> and <code>i</code> a log over-corrects: skew flips to −1.14 and −0.65, lopsided the other way. <code>H</code> is already on a logarithmic (magnitude) scale. These three stay as they are.</div>
+<div class="concept"><b>Scaling: one ruler for all features</b>Inclination runs to 170 and <code>e</code> only to 1, so unscaled, the bigger numbers shout louder. <b>StandardScaler</b> shifts each column to mean 0 and spread 1. We rejected MinMax: on raw <code>a</code> it would squeeze 99.64% of asteroids below 0.001.</div>
+<div class="concept"><b>Fit on training rows only</b>The scaler learns its mean and spread from the training 80% only, then applies them to the test 20%. If it saw the test rows, information about the "exam" would leak into the "lessons". This is why scaling happens inside the model notebooks, after the split.</div>
+<div class="concept"><b>Encoding: text and angles into numbers</b><code>pha</code> Y/N → 1/0. Angles (<code>om</code>, <code>w</code>, <code>ma</code>) are cyclic: 359° and 1° are neighbours, but as plain numbers they look 358 apart. Converting each angle into <b>sin and cos</b> places it on a circle, like a clock face where 11:59 sits next to 12:00.</div>
+<h3>The three prepared files</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>File</th><th class="n">Rows</th><th>Why these rows</th></tr></thead><tbody>
+<tr><td data-l="File"><code>case1_classification.csv</code></td><td class="n" data-l="Rows">932,336</td><td data-l="Why">Asteroids with a <code>pha</code> label and a known <code>H</code></td></tr>
+<tr><td data-l="File"><code>case2_regression.csv</code></td><td class="n" data-l="Rows">131,188</td><td data-l="Why">Asteroids with a real measured diameter (and albedo and <code>H</code>)</td></tr>
+<tr><td data-l="File"><code>case3_clustering.csv</code></td><td class="n" data-l="Rows">958,519</td><td data-l="Why">All asteroids: clustering needs no answer</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<figure style="margin:0">
+<div class="plate"><img src="img/s4_log.png" alt="Histogram of diameter before and after log transform"></div>
+<figcaption>Diameter before (one spike, skew 26) and after the log (a readable bell shape, skew 0.73). Case 2 predicts this logged value.</figcaption>
+<div class="plate" style="max-width:340px"><img src="img/s4_circle.png" alt="Angles plotted as cosine against sine, forming a ring"></div>
+<figcaption>Every angle becomes a point on a ring, so 359° and 1° sit side by side.</figcaption>
+</figure>
+<div class="decide"><b>Decision carried forward:</b> files are saved unscaled; each model notebook splits first and then fits the scaler on training rows only.</div>
+</div>
+</div>
+<div class="qa"><h4>Your coordinator may ask</h4><dl>
+<dt>"Why log instead of removing outliers?"</dt><dd>A log keeps every asteroid and its order (bigger stays bigger) while shrinking the extreme gaps. Removing or capping would delete or distort real objects, including every PHA (Step 2).</dd>
+<dt>"Do tree models need scaling?"</dt><dd>No. Trees only ask "is this value above a threshold?". Logistic Regression, KNN, K-Means and DBSCAN measure sizes or distances, so they need it. Scaling for all keeps the comparison fair and simple.</dd>
+</dl></div>
+</div></section>
+
+<!-- STEP 5 -->
+<section class="band step" id="s5"><div class="wrap">
+<div class="shead"><div class="num">5</div><div><h2>Select: keep only honest, useful features</h2><div class="sub">Notebook <code>05_feature_selection.ipynb</code> · 53 cells · measured on training rows only</div></div></div>
+<div class="grid">
+<div>
+<h3>What we did: two brief requirements</h3>
+<p><b>1. Investigate</b> which features are independent and which are derived from, or correlated with, the target. <b>2. Apply a selection technique</b> to keep the most important ones.</p>
+<h3>Key concepts</h3>
+<div class="concept"><b>Single-feature ROC-AUC: "can this one column give away the answer?"</b>Rank all asteroids by one column and check how well hazardous ones come first. 0.5 is a coin toss and 1.0 is the answer itself.</div>
+<div class="concept"><b>VIF (Variance Inflation Factor): "does this column just repeat others?"</b>Predict a column from all the others. VIF = 1 ÷ (1 − R²). 1 means independent, above 10 means it repeats the others, and infinite means it is an exact formula of them. <code>a</code>, <code>ad</code> and <code>q</code> are infinite (<code>q</code> + <code>ad</code> = 2<code>a</code>); <code>per_y</code> is 49.2.</div>
+<div class="concept"><b>Random Forest importance: "how much does each clue help?"</b>A forest of decision trees records how much each column improves its decisions; the shares add up to 100%. <b>Mutual information</b> was a second opinion and gave the same order.</div>
+<div class="concept"><b>The formula check: albedo is circular</b>The standard formula D = 1329 ÷ √albedo × 10<sup>−H/5</sup> rebuilds the measured diameter from <code>H</code> and albedo at correlation 0.98. Surveys measure the size first and <i>calculate</i> albedo from it. Predicting size from albedo is like predicting someone's height from a number computed using their height.</div>
+<h3>Result: what each model may use</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Case</th><th>Features</th><th>Removed and why</th></tr></thead><tbody>
+<tr><td data-l="Case">1 PHA</td><td data-l="Features"><code>log_a</code> <code>e</code> <code>i</code> <code>H</code></td><td data-l="Removed">leakage (<code>moid</code>, <code>q</code>, <code>class</code>, <code>neo</code>); duplicates (<code>ad</code>, <code>per_y</code>, <code>n</code>); 6 angle columns (about 2% together). The ablation test later showed <code>om</code>/<code>w</code> do carry signal, so they are kept for a full-orbit <i>comparison</i> only (see Senior review)</td></tr>
+<tr><td data-l="Case">2 Size, main</td><td data-l="Features"><code>H</code> <code>log_a</code> <code>e</code> <code>i</code></td><td data-l="Removed"><code>log_albedo</code>: derived from the target</td></tr>
+<tr><td data-l="Case">2 Size, comparison</td><td data-l="Features">+ <code>log_albedo</code></td><td data-l="Removed">kept as a comparison, because the brief lists albedo</td></tr>
+<tr><td data-l="Case">3 Families</td><td data-l="Features"><code>log_a</code> <code>e</code> <code>i</code></td><td data-l="Removed">correlate only about 0.1 with each other, so they are independent</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3 style="margin-top:0">Single-feature AUC for PHA</h3>
+<div class="bars" id="aucbars"></div>
+<figcaption>Red: leakage, near 1.0 (the answer in disguise). Blue: honest clues. The angles score about 0.5, a coin toss.</figcaption>
+<div class="plate"><img src="img/s5_importance.png" alt="Random Forest feature importance for Case 1"></div>
+<figcaption>Case 1 importance: <code>e</code> 46%, <code>H</code> 26%, <code>log_a</code> 23%, <code>i</code> 2.5%, each angle column under 0.5%. Selection rule: keep a feature above 1%.</figcaption>
+<div class="plate" style="max-width:360px"><img src="img/s5_albedo.png" alt="Formula diameter against measured diameter on log scale"></div>
+<figcaption>Diameter rebuilt from the formula vs the measured diameter: a tight diagonal (0.98), so albedo hides the answer.</figcaption>
+</div>
+</div>
+<div class="qa"><h4>Your coordinator may ask</h4><dl>
+<dt>"Why drop the angles if Step 4 worked to encode them?"</dt><dd>Encoding made them usable; measuring showed they don't help. Where an asteroid is on its orbit <i>today</i> doesn't change whether the orbit is hazardous. Their AUC is about 0.50 and their importance about 2% in total.</dd>
+<dt>"Albedo is in the brief as a predictor. Isn't leaving it out wrong?"</dt><dd>We didn't leave it out: Case 2 trains both sets and reports both. The honest set is the main result because a newly found asteroid with unknown size also has unknown albedo (they are missing together, 86%). Logged as open question 5.</dd>
+</dl></div>
+</div></section>
+
+<!-- STEP 6 -->
+<section class="band step" id="s6"><div class="wrap">
+<div class="shead"><div class="num">6</div><div><h2>Build: train several models, compare, then choose</h2><div class="sub">Notebooks <code>06_case1_classification</code> · <code>07_case2_regression</code> · <code>08_case3_clustering</code></div></div></div>
+<h3 style="margin-top:0">Shared ground rules</h3>
+<div class="concept"><b>Train/test split 80/20</b>The model learns from 80% of rows and is examined on the hidden 20%, like practising on past papers and sitting a new exam. <code>random_state=42</code> fixes the shuffle, so results repeat exactly. For Case 1, <code>stratify</code> keeps 0.22% PHAs in both parts: 1,653 in training and 413 in test.</div>
+<div class="concept"><b>The models, in one line each</b><b style="display:inline">Logistic / Linear Regression</b> draws one straight boundary or line. <b style="display:inline">Decision Tree</b> asks a chain of yes/no questions ("is e above 0.4?"). <b style="display:inline">Random Forest</b> lets 100 trees each see a random part of the data and vote, which is more stable than one tree. <b style="display:inline">KNN</b> says "you are like your 10 most similar neighbours".</div>
+
+<h3>Case 1: Is it hazardous?</h3>
+<div class="grid">
+<div>
+<div class="concept"><b>Handling the imbalance</b>With 450 safe asteroids for every PHA, a model can score 99.8% by always saying "safe". <b>class_weight='balanced'</b> makes each missed PHA cost about 450 times more. <b>SMOTE</b> instead creates synthetic PHAs between real ones in the training rows only. Both work; without either, the forest misses 70% of PHAs.</div>
+<div class="scroll"><table><thead><tr><th>Model</th><th class="n">Recall</th><th class="n">Precision</th><th class="n">F1</th><th class="n">Missed</th><th class="n">False alarms</th></tr></thead><tbody>
+<tr><td>Logistic Regression</td><td class="n">0.998</td><td class="n">0.123</td><td class="n">0.219</td><td class="n">1</td><td class="n">2,937</td></tr>
+<tr><td>Decision Tree</td><td class="n">0.961</td><td class="n">0.294</td><td class="n">0.450</td><td class="n">16</td><td class="n">953</td></tr>
+<tr class="win"><td><b>Random Forest</b></td><td class="n"><b>0.983</b></td><td class="n">0.303</td><td class="n">0.463</td><td class="n"><b>7</b></td><td class="n">933</td></tr>
+<tr><td>Random Forest, no balancing</td><td class="n hz">0.305</td><td class="n">0.750</td><td class="n">0.434</td><td class="n hz">287</td><td class="n">42</td></tr>
+<tr><td>Logistic Regression + SMOTE</td><td class="n">0.995</td><td class="n">0.127</td><td class="n">0.226</td><td class="n">2</td><td class="n">2,818</td></tr>
+<tr><td>Decision Tree + SMOTE</td><td class="n">0.966</td><td class="n">0.308</td><td class="n">0.467</td><td class="n">14</td><td class="n">897</td></tr>
+</tbody></table></div>
+<p><b>Why Random Forest wins:</b> Decision Tree + SMOTE ties on F1 (0.467 vs 0.463) but misses twice as many PHAs, 14 vs 7. In planetary defence, missed PHAs break the tie. Logistic Regression misses only 1 but raises about 3,000 false alarms.</p>
+<p><b>Why precision stops near 30%:</b> without <code>moid</code> the model can tell "near-Earth and big", but not whether the orbit actually passes close. A hand rule (q ≤ 1.3 AU and <code>H</code> ≤ 22) gets recall 0.978 and precision 0.216; the forest beats it. The model is a <b>screening tool</b>: 186,468 test asteroids become a list of about 1,340 that holds 98% of the PHAs.</p>
+</div>
+<div>
+<div class="plate"><img src="img/s6_confusion.png" alt="Confusion matrices for Logistic Regression, Decision Tree and Random Forest"></div>
+<figcaption>Confusion matrices: bottom-left = missed PHAs, top-right = false alarms. The forest has few of both.</figcaption>
+</div>
+</div>
+
+<h3>Case 2: How big is it?</h3>
+<div class="grid">
+<div>
+<p>Target: <code>log_diameter</code> (Step 4). Results are converted back to km to read. <b>Baseline</b> = the textbook formula with a typical albedo of 0.14, which is what an astronomer does by hand. A model is only worth building if it beats this.</p>
+<div class="scroll"><table><thead><tr><th>Model</th><th class="n">R² main</th><th class="n">R² + albedo</th><th class="n">Typical error</th></tr></thead><tbody>
+<tr><td>Formula baseline</td><td class="n">0.533</td><td class="n">–</td><td class="n">35.4%</td></tr>
+<tr><td>Linear Regression</td><td class="n">0.777</td><td class="n">0.964</td><td class="n">22.1%</td></tr>
+<tr><td>Decision Tree</td><td class="n">0.828</td><td class="n">0.966</td><td class="n">14.9%</td></tr>
+<tr class="win"><td><b>Random Forest</b></td><td class="n"><b>0.847</b></td><td class="n">0.972</td><td class="n">14.8%</td></tr>
+<tr><td>KNN (k = 10)</td><td class="n">0.839</td><td class="n">0.966</td><td class="n">14.7%</td></tr>
+</tbody></table></div>
+<p><b>Why Random Forest wins:</b> best R², MAE and RMSE; KNN is a near tie on typical error. Orbit helps because different parts of the belt hold asteroids of different typical darkness. With albedo every model jumps to about 0.97, but even straight-line regression gets 0.96 because it simply rediscovers the formula. That is why it is only a comparison. The remaining error correlates −0.62 with albedo: dark asteroids are bigger than they look.</p>
+</div>
+<div>
+<div class="plate"><img src="img/s6_pred_actual.png" alt="Predicted against actual diameter, without and with albedo"></div>
+<figcaption>Each dot is one test asteroid; on the red line the guess is perfect. Without albedo (left) the cloud is wider but still follows the line across 10 m to 1,000 km.</figcaption>
+</div>
+</div>
+
+<h3>Case 3: Which families exist?</h3>
+<div class="grid">
+<div>
+<div class="concept"><b>K-Means</b>You choose k; it places k centres and assigns each asteroid to the nearest. k = 3 was chosen by the <b>elbow</b> (where adding groups stops helping much) and the <b>silhouette</b> score (best at k = 3, 0.357). Fast on all 958,519 rows.</div>
+<div class="concept"><b>DBSCAN</b>A group is a dense crowd; an asteroid alone in empty space is labelled <b>noise</b>. Settings: eps = 0.4 (how close neighbours must be) and min_samples = 20 (how many make a crowd), chosen from 8 tried combinations. It is slow on huge data, so it runs on a 20,000-asteroid sample.</div>
+<ul class="found">
+<li><b>K-Means</b> finds the far TNOs (a ≈ 44 AU) and splits the main belt into a calm part (i ≈ 6°) and a stirred-up part (i ≈ 15°). It misses the small families. ARI with the official classes: 0.17.</li>
+<li><b>DBSCAN</b> finds the main belt, the Hungarias (a ≈ 1.9 AU, i ≈ 22°), the Trojans (a ≈ 5.2 AU, 100% TJN), the Hildas (a ≈ 4.0 AU) and three high-tilt families. ARI: <b>0.71</b>.</li>
+<li><span class="hz">All 37 PHAs in the sample fall in DBSCAN's noise.</span> Noise is 47.6% near-Earth objects and 3.74% PHAs, about 20 times the sample average, found with no labels and no <code>moid</code>.</li>
+</ul>
+</div>
+<div>
+<div class="plate"><img src="img/s6_dbscan.png" alt="DBSCAN clusters in semi-major axis against eccentricity and inclination"></div>
+<figcaption>DBSCAN clusters (−1 = noise). Compare with the Step 3 family picture: the same clumps, found without being told.</figcaption>
+<div class="plate"><img src="img/s6_kmeans.png" alt="K-Means clusters in semi-major axis against eccentricity and inclination"></div>
+<figcaption>K-Means slices the main belt into round chunks instead.</figcaption>
+</div>
+</div>
+<div class="qa"><h4>Your coordinator may ask</h4><dl>
+<dt>"Why not just pick the model with the highest score?"</dt><dd>Because "highest" depends on which score. Accuracy favours a useless model, and F1 slightly favours DT + SMOTE, which misses twice as many PHAs. We chose by the cost that matters: missed hazards first, then false alarms.</dd>
+<dt>"Isn't 30% precision poor?"</dt><dd>It is the honest ceiling once the leaking column is removed. As a screening tool it cuts the list astronomers must check by about 99% while keeping 98% of the hazards.</dd>
+<dt>"Why run DBSCAN on a sample?"</dt><dd>DBSCAN compares every asteroid with its neighbours, which is very slow and memory-hungry at 958k rows. Step 7 shows the result repeats on three other samples, so the sample is representative.</dd>
+</dl></div>
+</div></section>
+
+<!-- STEP 7 -->
+<section class="band step" id="s7"><div class="wrap">
+<div class="shead"><div class="num">7</div><div><h2>Evaluate: choose the right metric, then check it can be trusted</h2><div class="sub">Notebook <code>09_model_evaluation.ipynb</code> · 72 cells</div></div></div>
+<div class="grid">
+<div>
+<h3 style="margin-top:0">Case 1: recall first, because the two mistakes don't cost the same</h3>
+<p>A <b>missed PHA</b> is a dangerous asteroid nobody watches. A <b>false alarm</b> costs one night of telescope time. So:</p>
+<div class="concept"><b>Recall = PHAs caught ÷ all real PHAs</b>406 ÷ 413 = <b>98.3%</b>. "Did we miss any?" Think of a fishing net: how many gold fish escaped? This is the lead metric.</div>
+<div class="concept"><b>Precision = real PHAs ÷ all warnings</b>406 ÷ 1,339 = <b>30%</b>. "How often is the alarm real?" It measures follow-up workload, not danger.</div>
+<div class="concept"><b>F1 and F2</b>F1 (0.46) treats both mistakes as equally bad. <b>F2 (0.68)</b> counts recall twice as much, matching the real cost. Random Forest is best on both (Logistic Regression F2 0.41, Decision Tree 0.66).</div>
+<div class="concept"><b>Accuracy is misleading</b>0.995 for our model, but 0.998 for a model that never warns at all.</div>
+<div class="concept"><b>ROC-AUC 0.996 vs PR-AUC 0.48: same mistakes, different denominator</b>ROC divides the 933 false alarms by <i>all 186,055 safe asteroids</i> (0.5%), so it looks perfect. PR divides them by <i>our 1,339 warnings</i> (70%). For rare events, PR-AUC is the honest one. It also shows Random Forest more than twice as good as Logistic Regression (0.48 vs 0.21), a gap ROC hides (0.996 vs 0.993).</div>
+</div>
+<div>
+<div class="plate"><img src="img/s7_roc_pr.png" alt="ROC curve and precision-recall curve for the Random Forest"></div>
+<figcaption>Left: the ROC curve hugs the corner and looks perfect. Right: the precision-recall curve, the honest view of the same model.</figcaption>
+<h3>Can we trust it?</h3>
+<div class="concept"><b>Overfitting check</b>Training F1 0.481 vs test 0.463: a small gap, so the model learned rather than memorised.</div>
+<div class="concept"><b>5-fold cross-validation</b>Split the training rows into 5 parts and train 5 times, each time testing on a different part. Recall 0.986 ± 0.005 and F1 0.481 ± 0.009: stable, not a lucky split.</div>
+</div>
+</div>
+
+<div class="grid" style="margin-top:12px">
+<div>
+<h3>Case 2: R² and relative error, read per size group</h3>
+<div class="concept"><b>R² = 0.85</b>Share of the size differences the model explains (1 is perfect, 0 is guessing the average). The formula baseline gets 0.53.</div>
+<div class="concept"><b>MAE on the log scale = 0.083, about ×1.21</b>Sizes span 10 m to 939 km, and a 1 km miss matters on a 2 km rock but not on Ceres. So we measure <i>relative</i> error: a typical estimate is about 15% off. This is why Step 4 logged the target.</div>
+<div class="concept"><b>RMSE vs MAE</b>RMSE punishes big misses. On the log scale it is close to MAE (0.108 vs 0.083), so there are few wild misses. In km, RMSE 3.94 vs MAE 1.09: a few big asteroids carry big absolute errors.</div>
+<div class="concept"><b>Averages hide who the errors fall on</b>Under 1 km the error is 46% and sizes are over-estimated by 38%; above 50 km it is 24% and under-estimated by 17%. Most near-Earth asteroids are small, so "15%" is a best case. This is the Step 3 bias showing up in the result.</div>
+<p>Trust: training R² 0.876 vs test 0.847; cross-validated R² 0.847 ± 0.003.</p>
+</div>
+<div>
+<div class="plate"><img src="img/s7_size.png" alt="Typical error and bias by asteroid size group"></div>
+<figcaption>Typical error (left) and bias (right) by size. Best for 1–50 km, weakest under 1 km.</figcaption>
+</div>
+</div>
+
+<h3>Case 3: geometry scores vs a physics check</h3>
+<div class="scroll"><table><thead><tr><th>Metric</th><th>Question</th><th class="n">K-Means</th><th class="n">DBSCAN</th><th>Favours</th></tr></thead><tbody>
+<tr><td>Silhouette (higher)</td><td>Is each asteroid closer to its own group than the next?</td><td class="n">0.357</td><td class="n">0.267</td><td>K-Means</td></tr>
+<tr><td>Davies-Bouldin (lower)</td><td>How much do groups overlap?</td><td class="n">1.079</td><td class="n">0.632</td><td>DBSCAN</td></tr>
+<tr><td>Calinski-Harabasz (higher)</td><td>Spread between groups ÷ spread within</td><td class="n">5,692</td><td class="n">744</td><td>K-Means</td></tr>
+<tr class="win"><td><b>ARI vs official class</b></td><td>Do the groups match the families astronomers know?</td><td class="n">0.173</td><td class="n"><b>0.706</b></td><td><b>DBSCAN</b></td></tr>
+</tbody></table></div>
+<p><b>Why ARI decides:</b> internal scores only judge shape, and silhouette rewards neat round blobs, which is what K-Means builds. Real asteroid families are one huge belt plus small odd-shaped groups. Think of card sorting in UX research: neat piles are not the same as meaningful piles. <b>Stability:</b> K-Means repeats almost exactly (ARI 0.98 between runs). DBSCAN on three new samples gives 5–7 clusters, about 4.9% noise and ARI 0.725–0.736, and <b>every PHA lands in noise each time</b> (36/36, 41/41, 49/49).</p>
+<div class="qa"><h4>Your coordinator may ask</h4><dl>
+<dt>"Your ROC-AUC is 0.996. Why do you say the model is not perfect?"</dt><dd>ROC-AUC compares false alarms with 186,000 safe asteroids, so 933 of them look tiny. Compared with our warnings, they are 70%. For rare events we report PR-AUC (0.48) and recall (0.98) instead.</dd>
+<dt>"How do you know the scores aren't luck?"</dt><dd>Cross-validation on five different slices gave nearly identical scores (recall ± 0.005, R² ± 0.001), the train-test gaps are small, and the clustering result repeated on three independent samples.</dd>
+</dl></div>
+</div></section>
+
+<section class="band step" id="senior"><div class="wrap">
+<div class="shead"><div class="num">★</div><div><h2>Senior review: testing our own conclusions</h2><div class="sub">Added inside notebooks 01 and 05–09 · the problem statement and the three cases are unchanged</div></div></div>
+<p style="margin-top:12px;max-width:75ch">A textbook project stops when three models have been compared. A senior data scientist then asks: <i>would this hold up in real use, and did we trust any result we never tested?</i> Each check below was run, and the ones that lost are reported too.</p>
+<div class="grid">
+<div>
+<h3 style="margin-top:0">1. Prediction moment (Step 1)</h3>
+<div class="concept"><b><code>moid</code> is calculated, not observed</b>Astronomers compute it from the full orbit. So the model's real job is to learn <i>which kinds of orbits and sizes tend to be hazardous</i>: a screening tool, not a replacement for the calculation.</div>
+<h3>2. Ablation: importance was only half right (Step 5)</h3>
+<div class="concept"><b>Importance is a hint; ablation is evidence</b>We added the angle columns back and retrained. Gradient Boosting PR-AUC: 4 features 0.650, + orientation (<code>om</code>, <code>w</code>) <b>0.733</b>, + position today (<code>ma</code>, the control) 0.658. The forest could not use the angles at all (0.558 → 0.513). Orientation matters because <code>moid</code> depends on how the orbit is turned in space. <b>Decision:</b> the main model keeps its 4 features, because with the angles it would partly re-compute <code>moid</code>. The angles are used only as a comparison.</div>
+<h3>3. Gradient Boosting and a fair comparison (Step 6)</h3>
+<div class="concept"><b>Compare models at the cut-off you will actually use</b>Gradient Boosting wins on F1 (0.495) and PR-AUC (0.59 vs 0.48). But with both cut-offs set from training rows only so that each catches about 98% of PHAs: Random Forest misses 6 with precision 0.300; Gradient Boosting misses 7 with precision 0.305. <b>A tie</b>, so the forest stays. Gradient Boosting is better only when observers can check a short list (top 500: 252 PHAs vs 195).</div>
+<div class="concept"><b>Full-orbit comparison</b>With orientation, precision rises to 0.327 and false alarms fall from 926 to 839 at the same recall. Part of the 30% ceiling is missing orientation; the rest is the exact geometry an astronomer computes.</div>
+<div class="concept"><b>Case 2: two ideas that did not beat the forest</b>Gradient Boosting ties (R² 0.847), so the limit is missing information (albedo), not the algorithm. A physics-informed two-step idea (predict albedo from the orbit, then use the size formula) <b>lost</b>: R² 0.779.</div>
+<div class="concept"><b>Case 3: DBSCAN noise as a hazard flag</b>It catches every PHA in the sample, but only 37 of its 990 flags are PHAs (precision 0.037, vs about 0.30 for Case 1). It is useful as a label-free cross-check, not as the warning system.</div>
+</div>
+<div>
+<h3 style="margin-top:0">4. Would it hold up in real use? (Step 7)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Check</th><th>Result</th><th>Meaning</th></tr></thead><tbody>
+<tr><td data-l="Check">Train on older asteroids, test on the newest 20% (designations from 2014 on)</td><td data-l="Result">Recall 0.988 · precision 0.26 · PR-AUC 0.43</td><td data-l="Meaning">New discoveries are fainter and more often PHAs. Recall holds, but expect more false alarms, so retrain regularly.</td></tr>
+<tr><td data-l="Check">Bootstrap 95% range</td><td data-l="Result">Recall 0.969–0.995 · precision 0.279–0.328</td><td data-l="Meaning">Quote a range: there are only 413 test PHAs.</td></tr>
+<tr><td data-l="Check">Look at the 7 missed PHAs</td><td data-l="Result">Size right at the H ≈ 22 limit, one comet-like orbit, one 58° tilt</td><td data-l="Meaning">Rare borderline cases, not random failures.</td></tr>
+<tr><td data-l="Check">Look at the 933 false alarms</td><td data-l="Result">97% big enough, all but 2 near-Earth classes, median <code>moid</code> 0.125 AU, 36% within 0.1 AU</td><td data-l="Meaning">Near-misses: almost PHAs.</td></tr>
+<tr><td data-l="Check">Capacity: follow up the top N only</td><td data-l="Result">Top 500 → 195 PHAs · 1,000 → 363 · 2,000 → 410 of 413</td><td data-l="Meaning">The cut-off is a telescope-time decision. The model ranks; people choose.</td></tr>
+<tr><td data-l="Check">Case 2 size ranges (80%)</td><td data-l="Result">78.6% of true sizes inside, typical width ×1.8, but only 57% under 1 km</td><td data-l="Meaning">Honest overall, too narrow for small asteroids.</td></tr>
+</tbody></table></div>
+<div class="qa"><h4>Your coordinator may ask</h4><dl>
+<dt>"Gradient Boosting has a higher F1 and PR-AUC. Why didn't you pick it?"</dt><dd>Because those scores are measured at a different point from the one we use. When both models must catch about 98% of PHAs, with the cut-off chosen on training data only, they tie (6 vs 7 missed, precision 0.300 vs 0.305). Gradient Boosting is the better choice only if observers can follow up a short list.</dd>
+<dt>"You dropped the angles in Step 5. Was that wrong?"</dt><dd>Partly. Importance said they were useless; testing showed the orientation angles help. We kept the main model without them on purpose, because with them it starts to re-compute <code>moid</code>, the definition of PHA. We report that model as a comparison.</dd>
+<dt>"Will it work on asteroids discovered next year?"</dt><dd>We tested exactly that by training on older asteroids and testing on the newest. Recall held at 0.99; precision fell from 0.30 to 0.26. So it works, with somewhat more false alarms, and should be retrained regularly.</dd>
+</dl></div>
+</div>
+</div>
+</div></section>
+
+<section class="band step" id="s8"><div class="wrap">
+<div class="shead"><div class="num">8</div><div><h2>Save &amp; track: make the models reusable and every experiment traceable</h2><div class="sub">Notebook <code>11_model_saving_tracking.ipynb</code> · optional step in the brief, done in full</div></div></div>
+<div class="grid">
+<div>
+<div class="concept"><b>Saving = a model in a box</b>The two winners are saved with <b>joblib</b> (<code>models/</code>, 7 MB and 37 MB). Each file holds the fitted scaler <i>and</i> the Random Forest together (a <code>Pipeline</code>), so an app passes raw values like <code>H = 22</code> and cannot forget to scale. Reloaded, they give exactly the Step 6 results: 406 caught, 7 missed, 933 false alarms; R² 0.847.</div>
+<div class="concept"><b>MLflow = version history for models</b>Like Figma's version history: every model we trained is recorded with its settings, its scores and the model file. That is 7 Case 1 runs, 9 Case 2 runs and 17 Case 3 settings, all on one screen, sortable by recall, with the winners tagged <code>chosen</code>.</div>
+<div class="concept"><b>We log what matters, not only what was asked</b>Accuracy is logged because the brief asks for it, but recall, F2 and PR-AUC are what decide (Step 7).</div>
+</div>
+<div>
+<h3 style="margin-top:0">Case 3: every setting tried</h3>
+<div class="scroll"><table><thead><tr><th>Setting</th><th class="n">Clusters</th><th class="n">Noise %</th><th class="n">Silhouette</th><th class="n">ARI</th></tr></thead><tbody>
+<tr class="win"><td>K-Means k = 3 (best k)</td><td class="n">3</td><td class="n">0</td><td class="n">0.357</td><td class="n">0.173</td></tr>
+<tr><td>DBSCAN eps 0.5, min 10</td><td class="n">5</td><td class="n">2.3</td><td class="n">0.398</td><td class="n">0.424</td></tr>
+<tr><td>DBSCAN eps 0.2, min 20</td><td class="n">6</td><td class="n">11.7</td><td class="n">0.383</td><td class="n">0.572</td></tr>
+<tr><td>DBSCAN eps 0.4, min 10</td><td class="n">11</td><td class="n">3.3</td><td class="n">0.208</td><td class="n">0.759</td></tr>
+<tr class="win"><td><b>DBSCAN eps 0.4, min 20 (chosen)</b></td><td class="n">7</td><td class="n">5.0</td><td class="n">0.267</td><td class="n">0.706</td></tr>
+</tbody></table></div>
+<p>Picking by silhouette alone would choose eps 0.5, which <b>merges real families</b> (ARI 0.42). The chosen setting is a trade-off across scores, not the top of one column. The full table of all 17 settings is in the notebook.</p>
+</div>
+</div>
+<div class="qa"><h4>Your coordinator may ask</h4><dl>
+<dt>"How would someone use your model without your notebooks?"</dt><dd>They load one joblib file and pass raw asteroid values. The scaler is inside the file, and we tested that the reloaded model gives exactly the same results.</dd>
+<dt>"How do you know which experiment produced which result?"</dt><dd>Every run is in MLflow with its settings, metrics and model file. Any number in the report can be traced back to the run that produced it.</dd>
+</dl></div>
+</div></section>
+
+<section class="band step" id="s9"><div class="wrap">
+<div class="shead"><div class="num">9</div><div><h2>Explain: why do the models decide what they decide? (SHAP)</h2><div class="sub">Notebook <code>10_explainable_ai.ipynb</code> · follows the class SHAP Colab: TreeExplainer → bar, beeswarm, waterfall, force</div></div></div>
+<div class="grid">
+<div>
+<h3 style="margin-top:0">What SHAP does</h3>
+<div class="concept"><b>A fair split of credit</b>Four designers ship a project that scores 9/10 when the average is 5. SHAP splits the extra +4 fairly: "H added +2.5, e added +1.2…". Here the team is the features and the score is one asteroid's prediction. <b>Baseline + all SHAP values = the prediction, exactly</b> (we checked: the difference is about 10<sup>−15</sup>).</div>
+<div class="concept"><b>Why the Case 1 baseline is 0.50, not 0.22%</b><code>class_weight='balanced'</code> makes the forest treat PHAs and safe asteroids as equally common, so its "opinion before looking" is 50/50. Each feature then pushes towards safe or towards PHA.</div>
+<div class="concept"><b>Which asteroids to explain</b>The class demo explains 200 random rows. Here that would contain almost no PHAs (0.22%), so we explain 1,000 random asteroids <i>and</i> all 413 test PHAs.</div>
+<h3>Does SHAP agree with Step 5?</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Case</th><th>SHAP share of push</th><th>Step 5 importance</th><th>Verdict</th></tr></thead><tbody>
+<tr><td data-l="Case">1 PHA</td><td data-l="SHAP"><code>e</code> 56% · <code>log_a</code> 28% · <code>H</code> 15% · <code>i</code> 1%</td><td data-l="Step 5"><code>e</code> 46% · <code>H</code> 26% · <code>log_a</code> 23% · <code>i</code> 2.5%</td><td data-l="Verdict">Top and bottom agree. SHAP separates the middle two: <code>H</code> is a "second question", asked only once the orbit can reach Earth (its push is 0.07 for round orbits vs 0.17 for stretched ones)</td></tr>
+<tr><td data-l="Case">2 Size</td><td data-l="SHAP"><code>H</code> 60% · <code>log_a</code> 32% · <code>i</code> 5% · <code>e</code> 3%</td><td data-l="Step 5"><code>H</code> about 80%, the rest small</td><td data-l="Verdict">Same order. <code>log_a</code> matters more than importance said: farther orbits are darker, so the orbit stands in for the missing albedo</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<div class="plate"><img src="img/s9_beeswarm.png" alt="SHAP beeswarm for Case 1 on 1,000 random test asteroids"></div>
+<figcaption>Case 1 beeswarm: each dot is an asteroid. Right = pushed towards PHA. Red high <code>e</code> and blue small <code>log_a</code> push right: stretched, small orbits are hazardous.</figcaption>
+<div class="plate"><img src="img/s9_missed.png" alt="SHAP waterfall for the missed PHA 2006 US216"></div>
+<figcaption>Why a PHA was missed: 202683 (2006 US216) ends at 0.499, just under 0.5. Its orbit lies inside Earth's (a = 0.64 AU), which is rare among training PHAs (9%), so <code>log_a</code> pushes down.</figcaption>
+</div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div>
+<h3>SHAP explains the mistakes</h3>
+<ul class="found">
+<li><b>Missed PHA (2006 US216):</b> missed by 0.001; the Step 6 equal-recall cut-off (0.479) would catch it.</li>
+<li><b>False alarm (2004 QZ1):</b> a very stretched orbit (<code>e</code> = 0.71) alone pushes +0.42. Only <code>moid</code>, removed because it leaks the answer, could clear it.</li>
+<li><b>Worst size error (2006 XG1):</b> real 0.42 km, predicted 1.4 km. Its albedo is ordinary, so the cause is not albedo. It is a small asteroid, and the model's <code>H</code> effect is too weak at that end (right).</li>
+</ul>
+</div>
+<div>
+<div class="plate"><img src="img/s9_h_physics.png" alt="SHAP value of H against H for Case 2"></div>
+<figcaption>Physics check: the SHAP slope of <code>H</code> is −0.16 per magnitude vs the formula's −0.20. The law is learned but flattened, because only 0.4% of training asteroids are under 1 km. That is why Step 7 found small sizes over-estimated by about 30%.</figcaption>
+</div>
+</div>
+<div class="qa"><h4>Your coordinator may ask</h4><dl>
+<dt>"Does SHAP confirm your feature selection?"</dt><dd>Yes on what matters most and least (<code>e</code> for hazard, <code>H</code> for size; <code>i</code> barely matters). It refines the middle: <code>H</code> works together with the orbit in Case 1, and <code>log_a</code> carries about half as much push as <code>H</code> in Case 2.</dd>
+<dt>"How do you know the model isn't using a shortcut?"</dt><dd>The patterns match physics: stretched, small orbits mean hazard; bright means big; farther out means darker, so bigger. In Case 2 the brightness effect has nearly the textbook slope.</dd>
+</dl></div>
+</div></section>
+
+<section class="band step" id="s10"><div class="wrap">
+<div class="shead"><div class="num">10</div><div><h2>The app: one asteroid in, three answers out, each one explained</h2><div class="sub">Notebook <code>12_app_preparation.ipynb</code> + <code>app/streamlit_app.py</code> · deployment guide in <code>docs/deployment.md</code></div></div></div>
+<figure style="margin:14px 0"><img src="img/s10_app.jpg" alt="The Streamlit app: sidebar inputs, and hazard, size and family cards" style="width:100%;border-radius:8px;border:1px solid #ddd"><figcaption>The app with a made-up near-Earth asteroid: flagged, 0.29 km (range 0.15–0.54 km), family "unusual orbit".</figcaption></figure>
+<div class="grid">
+<div>
+<div class="concept"><b>Design choice 1: show what a number means, not just the number</b>The hazard model is balanced, so a score of 0.9 is <i>not</i> 90%. Next to the score the app shows the real PHA share for that score band in the test set (37.8% for 0.95–1). The size comes as a range: "8 in 10 real sizes fell between X and Y".</div>
+<div class="concept"><b>Design choice 2: every prediction has its "why"</b>A SHAP waterfall sits next to the hazard and size answers, with a plain sentence for the biggest reason. The size tab also shows the physics formula for a dark vs a bright surface, which makes the missing-albedo limit visible.</div>
+<div class="concept"><b>Design choice 3: the cluster as a place, not a number</b>The input is drawn as a ★ among 20,000 real asteroids (the Step 6 charts), with the 5 most similar real asteroids listed. DBSCAN has no <code>predict()</code>, so the app uses its own rule: join the nearest core point's cluster if within eps. This matched DBSCAN's labels for 99.96% of the sample.</div>
+</div>
+<div>
+<h3 style="margin-top:0">Tested before claiming</h3>
+<div class="scroll"><table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody>
+<tr><td>8 famous asteroids</td><td>4 real PHAs flagged, 4 safe ones not; Didymos 0.78 km predicted vs 0.78 real</td></tr>
+<tr><td>Percentile input warning</td><td><b>rejected</b>: it would flag almost every near-Earth orbit; only real extrapolation is warned</td></tr>
+<tr><td>Weakness found</td><td><b>Ceres: 470 km predicted vs 939 km real</b>; a forest cannot go beyond what it has seen, so a warning was added for H &lt; 6</td></tr>
+<tr><td>Fresh install</td><td>runs in a clean Python 3.12 environment, as on Streamlit Cloud</td></tr>
+</tbody></table></div>
+<p>Presets were in the training data, so the app says they are a demo, not a fair test (the fair test is Step 7's time split).</p>
+</div>
+</div>
+<div class="qa"><h4>Your coordinator may ask</h4><dl>
+<dt>"Why does the app only ask for four values?"</dt><dd>They are known for every asteroid. The columns that give the answer away (<code>moid</code>, <code>q</code>) were removed in Step 1, and albedo is missing for most asteroids, so it is optional and only used for the physics cross-check.</dd>
+<dt>"Can I trust the hazard flag?"</dt><dd>As a screen, yes: it caught 406 of 413 test PHAs. But only about 3 in 10 flags are real PHAs, so a flag means "check the exact orbit", which is what the app says.</dd>
+</dl></div>
+</div></section>
+
+<section class="band step" id="thread"><div class="wrap">
+<h2>How the steps connect</h2>
+<p style="margin-top:12px;max-width:70ch">Every finding was carried forward and tested later, which is the strongest point to make in the presentation.</p>
+<div class="scroll"><table class="stack thread"><thead><tr><th>Found in</th><th>Acted on in</th><th>Checked in</th></tr></thead><tbody>
+<tr><td data-l="Found">Step 1: <code>moid</code>, <code>q</code>, <code>class</code>, <code>neo</code> leak PHA</td><td data-l="Acted">Step 5: AUC 0.99 measured and removed</td><td data-l="Checked">Steps 6–7: precision ceiling about 30% explained, screening-tool framing</td></tr>
+<tr><td data-l="Found">Step 1: only 0.22% are PHAs</td><td data-l="Acted">Step 6: class_weight vs SMOTE</td><td data-l="Checked">Step 7: recall, F2, PR-AUC instead of accuracy</td></tr>
+<tr><td data-l="Found">Step 2: every PHA is an outlier</td><td data-l="Acted">Step 4: log instead of capping</td><td data-l="Checked">Step 6: models learn from the real extremes</td></tr>
+<tr><td data-l="Found">Step 3: size data biased to big asteroids</td><td data-l="Acted">Step 6: honest feature set</td><td data-l="Checked">Step 7: error 46% under 1 km</td></tr>
+<tr><td data-l="Found">Step 3: families visible in <code>a</code>, <code>e</code>, <code>i</code></td><td data-l="Acted">Step 5: Case 3 features</td><td data-l="Checked">Steps 6–7: DBSCAN finds them, ARI 0.71, stable</td></tr>
+<tr><td data-l="Found">Step 5: feature importance and ablation</td><td data-l="Acted">Step 6: 4-feature models</td><td data-l="Checked">Step 9: SHAP agrees on top and bottom features and explains each mistake</td></tr>
+<tr><td data-l="Found">Step 5: albedo derived from diameter</td><td data-l="Acted">Step 6: two feature sets</td><td data-l="Checked">Step 6: R² 0.97 with albedo is the formula in disguise</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band step" id="limits"><div class="wrap">
+<h2>Limitations to state openly</h2>
+<p style="margin-top:12px;max-width:70ch">Naming limits yourself shows you understand the work.</p>
+<ul class="found" style="max-width:80ch">
+<li><b>Case 1 precision is capped near 30%</b> because <code>moid</code> was removed on purpose. The model screens; it does not confirm.</li>
+<li><b>Case 2 is weakest for small asteroids</b> (about 46% error under 1 km), which are most near-Earth objects, because sizes are mostly measured for big ones.</li>
+<li><b>DBSCAN ran on 20,000-asteroid samples</b>, not all 958,519. Stability checks on three more samples show the result repeats.</li>
+<li><b>19,921 asteroids have no PHA label</b> (and no <code>moid</code>). They were left out of Case 1 (open question 3 for the guide).</li>
+<li><b>Random-split scores are slightly optimistic.</b> On the newest asteroids, precision drops from 0.30 to 0.26 (distribution shift).</li>
+<li><b>Case 2 size ranges are too narrow under 1 km</b> (57% coverage instead of 80%).</li>
+<li><b>Using <code>H</code> in Case 1 is a judgement call</b>: it is half the PHA definition but known at discovery (open question 1).</li>
+</ul>
+</div></section>
+
+<section class="band close" id="close"><div class="wrap">
+<h2>Five points to close the presentation</h2>
+<ol>
+<li><b>Leakage was the main trap.</b> Four columns give the answer away; removing them makes the scores lower but honest.</li>
+<li><b>Accuracy lies when events are rare.</b> A do-nothing model scores 99.8%; recall, F2 and PR-AUC tell the truth.</li>
+<li><b>The PHA model is a screening tool.</b> It keeps 98% of hazardous asteroids in a list 99% shorter.</li>
+<li><b>Size estimates improve from 35% to 15% error</b> over the textbook formula, but small asteroids remain hard: a data limit, not a modelling failure.</li>
+<li><b>Hazard lives in the noise.</b> Unsupervised DBSCAN isolates every PHA as an "odd one out", on every sample tested.</li>
+</ol>
+</div></section>
+
+<section class="band" id="terms"><div class="wrap">
+<h2>Glossary</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Term</th><th>Plain meaning</th></tr></thead><tbody id="gloss"></tbody></table></div>
+<p class="foot">All figures come from the project notebooks 01–09 (NASA/JPL Small-Body Database extract, 958,524 asteroids). Charts are the notebooks' own outputs.</p>
+</div></section>
+</main>
+
+<script>
+{
+const auc=[["moid",0.9937,1],["q",0.9937,1],["class / neo",0.9888,1],["e",0.9616,0],["H",0.927,0],["a",0.8974,0],["ad",0.607,0],["i",0.606,0],["angles",0.505,0]];
+const lo=0.4;
+document.getElementById('aucbars').innerHTML=auc.map(([n,v,x])=>`<div class="bar${x?' x':''}"><span><code>${n}</code></span><div class="t"><i style="width:${((v-lo)/(1-lo)*100).toFixed(1)}%"></i></div><em>${v.toFixed(3)}</em></div>`).join('');
+const g=[
+["Predictor / feature","A column the model uses as a clue"],
+["Target","The answer the model must predict (pha, diameter)"],
+["Data leakage","A feature that contains the answer; high scores, nothing learned"],
+["Class imbalance","One answer is very rare (0.22% PHAs)"],
+["Imputation","Filling a missing value with a guess; never done for a target"],
+["Outlier (IQR)","A value more than 1.5 × the middle-50% range beyond it"],
+["Skewness","How lopsided a distribution is; above 1 is very skewed"],
+["Log transform","Replace a value by its power of 10 to pull in giant values"],
+["StandardScaler","Rescale each column to mean 0, spread 1"],
+["Fit on train only","Scalers and models learn from training rows only, so test data can't leak in"],
+["Sin/cos encoding","Turn an angle into a point on a circle so 359° sits next to 1°"],
+["ROC-AUC","How well a score ranks positives above negatives; 0.5 coin toss, 1 perfect"],
+["VIF","1 ÷ (1 − R²) when a feature is predicted from the others; above 10 = repeats them"],
+["Feature importance","Share of a Random Forest's decisions each column drives"],
+["Mutual information","How much knowing a column reduces uncertainty about the target"],
+["Train/test split","Learn on 80%, examine on a hidden 20%"],
+["class_weight='balanced'","Make mistakes on the rare class cost more"],
+["SMOTE","Create synthetic rare-class examples in the training rows"],
+["Confusion matrix","Counts of caught, missed, false alarms and correct safe answers"],
+["Recall","Real positives caught ÷ all real positives: did we miss any?"],
+["Precision","Real positives ÷ everything flagged: how often is the alarm real?"],
+["F1 / F2","One score from recall and precision; F2 counts recall twice"],
+["PR-AUC","Area under the precision-recall curve; the honest ranking score for rare events"],
+["Cut-off (threshold)","Probability above which the model says yes (default 0.5)"],
+["R²","Share of differences in the target a regression model explains"],
+["MAE / RMSE","Average error; RMSE punishes big misses more"],
+["Baseline","The simplest sensible prediction a model must beat"],
+["Overfitting","Much better on training rows than new rows: memorising"],
+["Cross-validation","Train and test k times on different slices to check stability"],
+["K-Means","Clustering into k round groups around centres"],
+["DBSCAN","Clustering by dense crowds; loners become noise"],
+["Elbow method","Pick k where adding groups stops helping much"],
+["Silhouette","Is each point closer to its own group than the next? −1 to 1"],
+["Davies-Bouldin","Group overlap relative to size; lower is better"],
+["Calinski-Harabasz","Spread between groups ÷ within; higher is better"],
+["ARI","Match between clusters and known labels; 0 random, 1 identical"]];
+document.getElementById('gloss').innerHTML=g.map(([t,d])=>`<tr><td data-l="Term"><b>${t}</b></td><td data-l="Meaning">${d}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

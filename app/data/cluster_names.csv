@@ -1,0 +1,12 @@
+algorithm,label,name,note
+kmeans,0,Distant objects (beyond Neptune),"a around 44 AU, almost all TNOs"
+kmeans,1,Calm main belt,"low eccentricity and tilt, between Mars and Jupiter"
+kmeans,2,Stirred-up inner group,higher eccentricity and tilt; holds most near-Earth asteroids and PHAs
+dbscan,-1,Unusual orbit (noise),belongs to no crowd; about half of these are near-Earth asteroids
+dbscan,0,Main belt,the big crowd at a around 2.7 AU
+dbscan,1,Hungaria family,"a around 1.9 AU, tilt around 22 degrees"
+dbscan,2,High-tilt family (about 24 degrees),a collision family in the main belt
+dbscan,3,High-tilt family (about 30 degrees),a collision family in the main belt
+dbscan,4,Jupiter Trojans,share Jupiter orbit at 5.2 AU
+dbscan,5,High-tilt family (about 33 degrees),a collision family in the main belt
+dbscan,6,Hilda group,"a around 4 AU, 3:2 resonance with Jupiter"

@@ -1,0 +1,6 @@
+size_band,test_asteroids,low_ratio,high_ratio,median_pct_error,upper_km
+under 1 km,92,0.513,1.906,33.471,1
+1-5 km,17728,0.723,1.371,15.804,5
+5-20 km,7911,0.747,1.301,12.401,20
+20-50 km,372,0.726,1.411,13.586,50
+over 50 km,135,0.606,1.499,25.318,10000
