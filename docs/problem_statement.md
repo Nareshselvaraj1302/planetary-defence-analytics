@@ -135,7 +135,7 @@ The project applies **machine learning** to:
 | 6 | Model building – Case 3: Clustering (K-Means + DBSCAN) | `08_case3_clustering.ipynb` | ✅ |
 | 7 | Model evaluation: metric choice and why, PR-AUC vs ROC-AUC, F2, errors by size, internal vs external cluster metrics, cross-validation, stability | `09_model_evaluation.ipynb` | ✅ |
 | 8 | Model saving (joblib) + MLflow tracking of every Case 1/Case 2 model + Case 3 settings table (optional step, done) | `11_model_saving_tracking.ipynb` | ✅ |
-| 10 | Streamlit app: hazard, size and family for one asteroid with SHAP explanations; deployment guide (deploy link pending – needs your GitHub and Streamlit sign-in) | `12_app_preparation.ipynb`, `app/streamlit_app.py` | 🟡 |
+| 10 | Streamlit app: hazard, size and family for one asteroid with SHAP explanations; deployed on Streamlit Cloud | `12_app_preparation.ipynb`, `app/streamlit_app.py` | ✅ |
 | 9 | Explainable AI (SHAP): bar, beeswarm, waterfall, force and dependence plots for the Case 1 and Case 2 winners; comparison with Step 5 | `10_explainable_ai.ipynb` | ✅ |
 
 _Step 6 of the brief (model building) is split into one notebook per case._
@@ -587,7 +587,8 @@ DBSCAN has no `predict()`. The app uses DBSCAN's own rule: the input joins the c
 
 ### Deployment
 `docs/deployment.md`: push to GitHub → share.streamlit.io → main file `app/streamlit_app.py`, Python 3.12.
-The app has its own lean `app/requirements.txt` (8 pinned packages). **Status:** ready; the link is added once you deploy.
+The app has its own lean `app/requirements.txt` (8 pinned packages).
+**Live app:** https://planetary-defence-analytics-nlappqgljcrzdyfn4l8wgas.streamlit.app/ – checked after deploying: same results as locally (score 0.985, 0.29 km for the default asteroid), SHAP plots render.
 
 ---
 
@@ -684,9 +685,9 @@ The app has its own lean `app/requirements.txt` (8 pinned packages). **Status:**
 - [x] Explainable AI: SHAP for Case 1 and Case 2, comparison with Step 5 (10)
 - [x] Saved best models (joblib) + MLflow tracking + Case 3 settings table (11)
 - [x] Streamlit app with SHAP explanations and cluster view (12, `app/`)
-- [ ] Streamlit Cloud deployment link (guide ready: `docs/deployment.md`)
+- [x] Streamlit Cloud deployment: https://planetary-defence-analytics-nlappqgljcrzdyfn4l8wgas.streamlit.app/
 - [ ] README with top insights
-- [ ] GitHub repo
+- [x] GitHub repo: https://github.com/Nareshselvaraj1302/planetary-defence-analytics
 - [ ] Presentation / demo
 - [ ] _(other deliverables from the brief – to be added)_
 

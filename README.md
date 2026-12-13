@@ -34,7 +34,8 @@
 
 ## 🚀 The app
 
-**Live app:** _(paste the Streamlit Cloud link here after deploying – see `docs/deployment.md`)_
+**Live app:** https://planetary-defence-analytics-nlappqgljcrzdyfn4l8wgas.streamlit.app/  
+**Code:** https://github.com/Nareshselvaraj1302/planetary-defence-analytics
 
 Run it locally:
 
